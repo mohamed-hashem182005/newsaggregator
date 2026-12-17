@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Light theme tokens
+   --------------------------------------------------------------------------
+   Editorial palette: neutral paper surfaces, a single breaking-news red for
+   brand and primary actions, and a deep blue focus ring. Body text meets
+   WCAG AA (>= 4.5:1) on every surface it is used on.
+   ========================================================================== */
+
+.root {
+    -c-bg: #f6f7f9;
+    -c-sidebar: #ffffff;
+    -c-topbar: #ffffff;
+    -c-surface: #ffffff;
+    -c-input: #f2f3f5;
+    -c-border: #e4e7ec;
+    -c-hover: #f0f1f3;
+    -c-chip: #ffffff;
+
+    -c-fg: #15181d;          /* 16.4:1 on #ffffff */
+    -c-fg-muted: #5b6472;    /*  5.9:1 on #ffffff */
+    -c-fg-subtle: #6b7280;   /*  4.8:1 on #ffffff */
+
+    -c-primary: #c8102e;
+    -c-primary-strong: #9c0b23;
+    -c-primary-soft: #fde8ec;
+    -c-on-primary: #ffffff;
+
+    -c-focus: #1e40af;
+
+    -c-shadow: rgba(15, 23, 42, 0.10);
+    -c-media: #eef1f5;
+    -c-media-ink: #9aa5b4;
+}

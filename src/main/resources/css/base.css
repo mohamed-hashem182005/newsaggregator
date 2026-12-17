@@ -1,0 +1,1092 @@
+/* ==========================================================================
+   News Aggregator — structural stylesheet
+   --------------------------------------------------------------------------
+   Rules in this file describe layout, type scale, radii and interaction
+   states. They never declare literal colors: every color is a token provided
+   by light.css or dark.css. That is what makes theme switching a one-line
+   stylesheet swap instead of a per-controller decision.
+
+   Token contract (must exist in both theme files):
+     -c-bg  -c-sidebar  -c-topbar  -c-surface  -c-input  -c-border
+     -c-hover  -c-fg  -c-fg-muted  -c-fg-subtle
+     -c-primary  -c-primary-strong  -c-primary-soft  -c-on-primary
+     -c-focus  -c-chip  -c-shadow  -c-media  -c-media-ink
+   ========================================================================== */
+
+/* ------------------------------- base ----------------------------------- */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: -c-fg;
+    -fx-background-color: -c-bg;
+}
+
+.app-root {
+    -fx-background-color: -c-bg;
+}
+
+/* ----------------------------- sidebar ---------------------------------- */
+
+.sidebar {
+    -fx-background-color: -c-sidebar;
+    -fx-border-color: -c-border;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 18 12 16 12;
+    -fx-spacing: 2;
+}
+
+.brand {
+    -fx-padding: 2 8 16 8;
+}
+
+.brand-mark {
+    -fx-background-color: -c-primary;
+    -fx-background-radius: 9;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+}
+
+.brand-mark-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -c-on-primary;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 0.62;
+    -fx-scale-y: 0.62;
+}
+
+.brand-name {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-fg;
+}
+
+.brand-tagline {
+    -fx-font-size: 11px;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+.nav-section {
+    -fx-padding: 10 10 6 10;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: -c-fg-muted;
+    -fx-padding: 8 10 8 10;
+    -fx-graphic-text-gap: 11;
+    -fx-alignment: CENTER_LEFT;
+    -fx-max-width: Infinity;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: -c-hover;
+    -fx-text-fill: -c-fg;
+}
+
+.nav-button-active {
+    -fx-background-color: -c-primary-soft;
+    -fx-text-fill: -c-primary-strong;
+    -fx-font-weight: bold;
+}
+
+.nav-button-active:hover {
+    -fx-background-color: -c-primary-soft;
+}
+
+.nav-button:focused,
+.nav-button:focus-visible {
+    -fx-border-color: -c-focus;
+}
+
+.nav-divider {
+    -fx-background-color: -c-border;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+.sidebar-footer {
+    -fx-padding: 8 10 0 10;
+    -fx-font-size: 11px;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+/* -------------------------------- icons --------------------------------- */
+
+.icon {
+    -fx-fill: transparent;
+    -fx-stroke: -c-fg-muted;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 0.75;
+    -fx-scale-y: 0.75;
+}
+
+.search-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -c-fg-muted;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.nav-button-active .icon {
+    -fx-stroke: -c-primary-strong;
+}
+
+/* ------------------------------- top bar -------------------------------- */
+
+.topbar {
+    -fx-background-color: -c-topbar;
+    -fx-border-color: -c-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 24 12 24;
+}
+
+.search-box {
+    -fx-background-color: -c-input;
+    -fx-background-radius: 9;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-padding: 0 10 0 10;
+}
+
+.search-box:focus-within {
+    -fx-border-color: -c-focus;
+}
+
+.search-input,
+.search-input:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-padding: 8 0 8 1;
+    -fx-text-fill: -c-fg;
+    -fx-prompt-text-fill: -c-fg-subtle;
+    -fx-font-size: 13px;
+    -fx-highlight-fill: -c-primary;
+}
+
+/* ------------------------------- buttons -------------------------------- */
+
+.button-primary {
+    -fx-background-color: -c-primary;
+    -fx-background-radius: 9;
+    -fx-text-fill: -c-on-primary;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.button-primary:hover {
+    -fx-background-color: derive(-c-primary, -12%);
+}
+
+.button-primary:pressed {
+    -fx-background-color: -c-primary-strong;
+}
+
+.button-primary:focused,
+.button-primary:focus-visible {
+    -fx-effect: dropshadow(gaussian, -c-focus, 8, 0.35, 0, 0);
+}
+
+.button-secondary {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 9;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-text-fill: -c-fg;
+    -fx-font-size: 13px;
+    -fx-padding: 7 14 7 14;
+    -fx-graphic-text-gap: 8;
+    -fx-cursor: hand;
+}
+
+.button-secondary:hover {
+    -fx-background-color: -c-hover;
+}
+
+.button-secondary:pressed {
+    -fx-background-color: -c-border;
+}
+
+.button-secondary:focused,
+.button-secondary:focus-visible {
+    -fx-border-color: -c-focus;
+}
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 9;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-padding: 6;
+    -fx-cursor: hand;
+}
+
+.icon-button:hover {
+    -fx-background-color: -c-hover;
+}
+
+.icon-button:selected {
+    -fx-background-color: -c-primary-soft;
+    -fx-border-color: -c-primary-soft;
+}
+
+.icon-button:selected .icon {
+    -fx-stroke: -c-primary-strong;
+}
+
+.icon-button:focused,
+.icon-button:focus-visible {
+    -fx-border-color: -c-focus;
+}
+
+.status-pill {
+    -fx-background-color: -c-primary-soft;
+    -fx-background-radius: 999;
+    -fx-text-fill: -c-primary-strong;
+    -fx-font-size: 12px;
+    -fx-padding: 5 12 5 12;
+}
+
+/* ------------------------------- content -------------------------------- */
+
+.content-area {
+    -fx-background-color: -c-bg;
+}
+
+.content-scroll,
+.content-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.content-scroll {
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+
+.content {
+    -fx-padding: 26 32 34 32;
+}
+
+.page-head {
+    -fx-padding: 2 0 0 0;
+}
+
+.page-title {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-size: 27px;
+    -fx-text-fill: -c-fg;
+}
+
+.page-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -c-fg-muted;
+}
+
+/* --------------------------------- chips -------------------------------- */
+
+.chips {
+    -fx-padding: 2 0 0 0;
+}
+
+.chip {
+    -fx-background-color: -c-chip;
+    -fx-background-radius: 999;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-text-fill: -c-fg-muted;
+    -fx-font-size: 12px;
+    -fx-padding: 5 13 5 13;
+    -fx-cursor: hand;
+}
+
+.chip:hover {
+    -fx-background-color: -c-hover;
+    -fx-text-fill: -c-fg;
+}
+
+.chip-active {
+    -fx-background-color: -c-fg;
+    -fx-text-fill: -c-bg;
+    -fx-border-color: -c-fg;
+}
+
+.chip-active:hover {
+    -fx-background-color: -c-fg;
+    -fx-text-fill: -c-bg;
+}
+
+/* ToggleButton chips (dashboard) express selection with :selected. */
+.chip:selected {
+    -fx-background-color: -c-fg;
+    -fx-text-fill: -c-bg;
+    -fx-border-color: -c-fg;
+}
+
+.chip:selected:hover {
+    -fx-background-color: -c-fg;
+    -fx-text-fill: -c-bg;
+}
+
+.chip:focused,
+.chip:focus-visible {
+    -fx-border-color: -c-focus;
+}
+
+/* --------------------------------- cards -------------------------------- */
+
+.card {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+}
+
+.empty-state {
+    -fx-padding: 46 32 48 32;
+    -fx-border-style: dashed;
+}
+
+.empty-icon-wrap {
+    -fx-background-color: -c-primary-soft;
+    -fx-background-radius: 999;
+    -fx-min-width: 54;
+    -fx-min-height: 54;
+    -fx-max-width: 54;
+    -fx-max-height: 54;
+}
+
+.empty-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -c-primary-strong;
+    -fx-stroke-width: 1.5;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+.empty-title {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-size: 19px;
+    -fx-text-fill: -c-fg;
+}
+
+.empty-body {
+    -fx-font-size: 13px;
+    -fx-text-fill: -c-fg-muted;
+    -fx-line-spacing: 2;
+    -fx-text-alignment: center;
+}
+
+/* ------------------------------ scrollbar ------------------------------- */
+
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-padding: 0 2 0 2;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 10;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -c-border;
+    -fx-background-radius: 999;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -c-fg-subtle;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+    -fx-opacity: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+    -fx-shape: null;
+}
+
+/* ------------------------------- dashboard ------------------------------ */
+
+.dashboard {
+    -fx-background-color: transparent;
+}
+
+.page-head-row {
+    -fx-padding: 4 0 0 0;
+}
+
+.result-count {
+    -fx-font-size: 12px;
+    -fx-text-fill: -c-fg-subtle;
+    -fx-padding: 0 0 5 0;
+}
+
+.section-head {
+    -fx-padding: 8 0 2 0;
+}
+
+.section-title {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-size: 19px;
+    -fx-text-fill: -c-fg;
+}
+
+.feed-hint {
+    -fx-font-size: 11px;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+.card-grid {
+    -fx-padding: 2 0 0 0;
+}
+
+/* ------------------------------ article card ---------------------------- */
+
+.article-card {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.article-card:hover {
+    -fx-border-color: -c-fg-subtle;
+    -fx-effect: dropshadow(gaussian, -c-shadow, 18, 0.14, 0, 6);
+}
+
+.article-card:focused {
+    -fx-border-color: -c-focus;
+}
+
+.card-media {
+    -fx-background-color: -c-media;
+    -fx-background-radius: 13 13 0 0;
+}
+
+.media-placeholder {
+    -fx-padding: 16;
+}
+
+.media-glyph {
+    -fx-fill: transparent;
+    -fx-stroke: -c-media-ink;
+    -fx-stroke-width: 1.5;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 1.25;
+    -fx-scale-y: 1.25;
+}
+
+.media-label {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-style: italic;
+    -fx-font-size: 14px;
+    -fx-text-fill: -c-media-ink;
+}
+
+.card-body {
+    -fx-padding: 15 17 17 17;
+}
+
+.card-category {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-primary-strong;
+}
+
+.card-time {
+    -fx-font-size: 11px;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+.card-title {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-size: 17px;
+    -fx-text-fill: -c-fg;
+    -fx-line-spacing: 2;
+}
+
+.card-excerpt {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -c-fg-muted;
+    -fx-line-spacing: 2;
+}
+
+.card-footer {
+    -fx-padding: 2 0 0 0;
+}
+
+.card-source {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+.read-link .read-text {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-primary-strong;
+}
+
+.read-link .read-arrow {
+    -fx-fill: transparent;
+    -fx-stroke: -c-primary-strong;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 0.65;
+    -fx-scale-y: 0.65;
+}
+
+/* -------------------------------- badges -------------------------------- */
+
+.badge {
+    -fx-background-color: -c-fg;
+    -fx-background-radius: 999;
+    -fx-text-fill: -c-bg;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 9 3 9;
+}
+
+.badge-live {
+    -fx-background-color: -c-primary;
+    -fx-text-fill: -c-on-primary;
+}
+
+/* ----------------------------- featured card ---------------------------- */
+
+.featured-card {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.featured-card:hover {
+    -fx-border-color: -c-fg-subtle;
+    -fx-effect: dropshadow(gaussian, -c-shadow, 20, 0.14, 0, 7);
+}
+
+.featured-card:focused {
+    -fx-border-color: -c-focus;
+}
+
+.featured-media {
+    -fx-background-color: -c-media;
+    -fx-background-radius: 15 0 0 15;
+}
+
+.featured-media .media-glyph {
+    -fx-scale-x: 1.7;
+    -fx-scale-y: 1.7;
+}
+
+.featured-media .media-label {
+    -fx-font-size: 16px;
+}
+
+.featured-body {
+    -fx-padding: 26 30 24 30;
+}
+
+.featured-category {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-primary-strong;
+}
+
+.meta-dot {
+    -fx-font-size: 10px;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+.featured-time {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+.featured-title {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-size: 26px;
+    -fx-text-fill: -c-fg;
+    -fx-line-spacing: 2;
+}
+
+.featured-excerpt {
+    -fx-font-size: 14px;
+    -fx-text-fill: -c-fg-muted;
+    -fx-line-spacing: 3;
+}
+
+.featured-source {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-fg-muted;
+}
+
+.featured-author {
+    -fx-font-size: 12px;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+/* ------------------------------ article detail -------------------------- */
+
+.feed-view {
+    -fx-background-color: transparent;
+}
+
+.loading-indicator {
+    -fx-progress-color: -c-primary;
+}
+
+.detail {
+    -fx-background-color: -c-bg;
+}
+
+.detail-content {
+    -fx-padding: 22 36 48 36;
+}
+
+.detail-back {
+    -fx-background-color: transparent;
+    -fx-background-radius: 9;
+    -fx-border-color: transparent;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-text-fill: -c-fg-muted;
+    -fx-font-size: 12.5px;
+    -fx-padding: 7 12 7 8;
+    -fx-graphic-text-gap: 7;
+    -fx-cursor: hand;
+}
+
+.detail-back:hover {
+    -fx-background-color: -c-hover;
+    -fx-text-fill: -c-fg;
+}
+
+.detail-back:hover .detail-back-icon {
+    -fx-stroke: -c-fg;
+}
+
+.detail-back:focused {
+    -fx-text-fill: -c-fg;
+    -fx-border-color: -c-focus;
+}
+
+.detail-back-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -c-fg-muted;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-scale-x: 0.8;
+    -fx-scale-y: 0.8;
+}
+
+.detail-head {
+    -fx-padding: 2 0 0 0;
+}
+
+.detail-category {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-primary-strong;
+}
+
+.detail-title {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-size: 32px;
+    -fx-text-fill: -c-fg;
+    -fx-line-spacing: 3;
+}
+
+.detail-meta {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -c-fg-muted;
+    -fx-line-spacing: 2;
+}
+
+.detail-media {
+    -fx-background-color: -c-media;
+    -fx-background-radius: 18;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+}
+
+.detail-media .media-glyph {
+    -fx-scale-x: 2.1;
+    -fx-scale-y: 2.1;
+}
+
+.detail-media .media-label {
+    -fx-font-size: 17px;
+}
+
+.detail-excerpt {
+    -fx-font-size: 15px;
+    -fx-text-fill: -c-fg-muted;
+    -fx-line-spacing: 4;
+    -fx-padding: 2 0 2 0;
+}
+
+.detail-note {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 20 24 20 24;
+}
+
+.detail-note-title {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-size: 17px;
+    -fx-text-fill: -c-fg;
+}
+
+.detail-attribution {
+    -fx-font-size: 13px;
+    -fx-text-fill: -c-fg-muted;
+    -fx-line-spacing: 2;
+}
+
+.detail-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+/* ------------------------------ bookmarks ------------------------------- */
+
+.bookmark-button {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 999;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-padding: 7;
+    -fx-cursor: hand;
+}
+
+.bookmark-button:hover {
+    -fx-background-color: -c-hover;
+    -fx-border-color: -c-fg-subtle;
+}
+
+.bookmark-button:focused,
+.bookmark-button:focus-visible {
+    -fx-border-color: -c-focus;
+}
+
+.bookmark-button .icon {
+    -fx-stroke: -c-fg-muted;
+    -fx-scale-x: 0.68;
+    -fx-scale-y: 0.68;
+}
+
+.bookmark-button-active {
+    -fx-background-color: -c-primary-soft;
+    -fx-border-color: -c-primary-soft;
+}
+
+.bookmark-button-active:hover {
+    -fx-background-color: -c-primary-soft;
+    -fx-border-color: -c-primary-strong;
+}
+
+.bookmark-button-active .icon {
+    -fx-fill: -c-primary;
+    -fx-stroke: -c-primary;
+}
+
+.bookmark-save-button .icon {
+    -fx-stroke: -c-fg-muted;
+    -fx-scale-x: 0.68;
+    -fx-scale-y: 0.68;
+}
+
+.bookmark-save-button.bookmark-saved {
+    -fx-background-color: -c-primary-soft;
+    -fx-border-color: -c-primary-soft;
+    -fx-text-fill: -c-primary-strong;
+}
+
+.bookmark-save-button.bookmark-saved:hover {
+    -fx-background-color: -c-primary-soft;
+    -fx-border-color: -c-primary-strong;
+}
+
+.bookmark-save-button.bookmark-saved .icon {
+    -fx-fill: -c-primary;
+    -fx-stroke: -c-primary;
+}
+
+/* ------------------------- discover & categories ------------------------ */
+
+.discover-grid {
+    -fx-padding: 2 0 0 0;
+}
+
+.discover-card,
+.category-toggle-card {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 14;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 18 20 18 20;
+    -fx-cursor: hand;
+}
+
+.discover-card:hover,
+.category-toggle-card:hover {
+    -fx-border-color: -c-fg-subtle;
+    -fx-effect: dropshadow(gaussian, -c-shadow, 16, 0.12, 0, 5);
+}
+
+.discover-card:focused,
+.category-toggle-card:focused {
+    -fx-border-color: -c-focus;
+}
+
+.discover-card:pressed,
+.category-toggle-card:pressed {
+    -fx-background-color: -c-hover;
+}
+
+.category-toggle-card:selected {
+    -fx-background-color: -c-primary-soft;
+    -fx-border-color: -c-primary-strong;
+}
+
+.category-toggle-card:selected:hover {
+    -fx-background-color: -c-primary-soft;
+}
+
+.category-card-title {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-size: 18px;
+    -fx-text-fill: -c-fg;
+}
+
+.category-toggle-card:selected .category-card-title {
+    -fx-text-fill: -c-primary-strong;
+}
+
+.category-card-body {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -c-fg-muted;
+    -fx-line-spacing: 2;
+}
+
+.category-card-link {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-primary-strong;
+    -fx-padding: 4 0 0 0;
+}
+
+/* ------------------------------- settings ------------------------------- */
+
+.settings-card {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 20 22 20 22;
+}
+
+.settings-card-title {
+    -fx-font-family: "Georgia", "Cambria", serif;
+    -fx-font-size: 18px;
+    -fx-text-fill: -c-fg;
+}
+
+.settings-card-desc {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -c-fg-muted;
+    -fx-line-spacing: 2;
+}
+
+.settings-hint {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: -c-fg-subtle;
+}
+
+.settings-field-row {
+    -fx-padding: 2 0 0 0;
+}
+
+.field-label {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-fg-muted;
+}
+
+.text-input {
+    -fx-background-color: -c-input;
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: -c-fg;
+    -fx-prompt-text-fill: -c-fg-subtle;
+    -fx-font-size: 13px;
+}
+
+.text-input:hover {
+    -fx-border-color: -c-fg-subtle;
+}
+
+.text-input:focused {
+    -fx-border-color: -c-focus;
+}
+
+.combo-box {
+    -fx-background-color: -c-input;
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-padding: 1 4 1 4;
+    -fx-cursor: hand;
+}
+
+.combo-box:hover {
+    -fx-border-color: -c-fg-subtle;
+}
+
+.combo-box:focused {
+    -fx-border-color: -c-focus;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-fg;
+    -fx-padding: 5 6 5 6;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 4 0 4;
+}
+
+.combo-box .arrow {
+    -fx-background-color: -c-fg-muted;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 9;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+    -fx-padding: 4;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: -c-fg;
+    -fx-padding: 6 10 6 10;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: -c-hover;
+    -fx-text-fill: -c-fg;
+}
+
+.source-list {
+    -fx-padding: 2 0 0 0;
+}
+
+.source-pill {
+    -fx-background-color: -c-input;
+    -fx-background-radius: 999;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-padding: 4 6 4 12;
+}
+
+.source-pill-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: -c-fg;
+}
+
+.source-pill-remove {
+    -fx-background-color: transparent;
+    -fx-background-radius: 999;
+    -fx-border-color: transparent;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-padding: 4;
+    -fx-cursor: hand;
+}
+
+.source-pill-remove:hover {
+    -fx-background-color: -c-hover;
+}
+
+.source-pill-remove:focused,
+.source-pill-remove:focus-visible {
+    -fx-border-color: -c-focus;
+}
+
+.source-pill-remove .icon {
+    -fx-stroke: -c-fg-muted;
+    -fx-scale-x: 0.55;
+    -fx-scale-y: 0.55;
+}
+
+.source-pill-remove:hover .icon {
+    -fx-stroke: -c-primary-strong;
+}

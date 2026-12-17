@@ -1,0 +1,47 @@
+{
+  "response": {
+    "status": "ok",
+    "userTier": "developer",
+    "total": 3,
+    "startIndex": 1,
+    "pageSize": 10,
+    "currentPage": 1,
+    "pages": 1,
+    "results": [
+      {
+        "id": "world/2026/dec/15/storm-fund",
+        "type": "article",
+        "sectionId": "world",
+        "sectionName": "World news",
+        "webPublicationDate": "2026-12-15T10:00:00Z",
+        "webTitle": "Coastal nations agree shared fund for storm defences",
+        "webUrl": "https://www.theguardian.com/world/2026/dec/15/storm-fund",
+        "fields": {
+          "headline": "Coastal nations agree shared fund",
+          "trailText": "<p>Twelve governments signed a ten-year agreement.</p>",
+          "byline": "Priya Raman",
+          "thumbnail": "https://i.guim.co.uk/img/media/storm-fund.jpg"
+        }
+      },
+      {
+        "id": "science/2026/dec/15/telescope",
+        "type": "liveblog",
+        "sectionId": "science",
+        "webPublicationDate": "2026-12-15T09:00:00Z",
+        "webTitle": "Telescope survey: live updates",
+        "webUrl": "https://www.theguardian.com/science/2026/dec/15/telescope",
+        "fields": {
+          "trailText": "Rolling coverage of the first data release.",
+          "headline": "Telescope survey: live updates"
+        }
+      },
+      {
+        "id": "world/2026/dec/15/no-url",
+        "type": "article",
+        "sectionId": "world",
+        "webTitle": "Missing link",
+        "fields": { "trailText": "Should be skipped because there is no webUrl." }
+      }
+    ]
+  }
+}

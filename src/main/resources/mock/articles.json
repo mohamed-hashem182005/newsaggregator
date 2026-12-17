@@ -1,0 +1,164 @@
+[
+  {
+    "title": "Cities trial free late-night bus routes to cut car use",
+    "description": "Three metropolitan councils begin a six-month pilot that keeps selected routes running until 2am at no fare.",
+    "category": "general",
+    "contentType": "article",
+    "sourceName": "Meridian Wire",
+    "author": "Amara Osei",
+    "hoursAgo": 2
+  },
+  {
+    "title": "Weather service upgrades warning system ahead of winter storms",
+    "description": "The national forecaster says alerts will reach phones within 90 seconds of a severe-weather trigger.",
+    "category": "general",
+    "contentType": "article",
+    "sourceName": "Northline Daily",
+    "author": null,
+    "hoursAgo": 5
+  },
+  {
+    "title": "Coastal nations agree shared fund for storm defences",
+    "description": "Twelve governments signed a ten-year agreement to co-finance sea walls, wetlands and early-warning networks.",
+    "category": "world",
+    "contentType": "article",
+    "sourceName": "Atlas Briefing",
+    "author": "Priya Raman",
+    "hoursAgo": 3
+  },
+  {
+    "title": "Border crossing reopens after two-week closure",
+    "description": "Freight traffic resumed at dawn, though officials warned that backlogs could take several days to clear.",
+    "category": "world",
+    "contentType": "article",
+    "sourceName": "Global Dispatch",
+    "author": null,
+    "hoursAgo": 9
+  },
+  {
+    "title": "Committee publishes long-awaited transparency report",
+    "description": "The report recommends publishing ministerial meetings within fourteen days and extending lobbying registers.",
+    "category": "politics",
+    "contentType": "article",
+    "sourceName": "The Civic Ledger",
+    "author": "Daniel Whitfield",
+    "hoursAgo": 4
+  },
+  {
+    "title": "Opposition outlines plan for regional transport funding",
+    "description": "The proposal would redirect existing capital budgets rather than raise new borrowing, the shadow minister said.",
+    "category": "politics",
+    "contentType": "opinion",
+    "sourceName": "Harbour Post",
+    "author": "Elena Marsh",
+    "hoursAgo": 11
+  },
+  {
+    "title": "Small manufacturers report fastest growth in three years",
+    "description": "A survey of 1,400 firms found new orders rising for a fourth consecutive quarter, led by machinery exports.",
+    "category": "business",
+    "contentType": "article",
+    "sourceName": "Signal Review",
+    "author": "Jonah Park",
+    "hoursAgo": 1
+  },
+  {
+    "title": "Central bank holds benchmark rate at current level",
+    "description": "Policymakers cited cooling inflation but flagged uncertainty in energy prices as the main risk to the outlook.",
+    "category": "business",
+    "contentType": "article",
+    "sourceName": "Meridian Wire",
+    "author": null,
+    "hoursAgo": 7
+  },
+  {
+    "title": "Open-source database project reaches version five",
+    "description": "The release adds incremental backups and a rewritten query planner, but keeps the existing file format.",
+    "category": "technology",
+    "contentType": "article",
+    "sourceName": "Signal Review",
+    "author": "Ruth Callaghan",
+    "hoursAgo": 2
+  },
+  {
+    "title": "Researchers publish benchmark for on-device language models",
+    "description": "The suite measures accuracy, memory use and latency on consumer hardware rather than data-centre accelerators.",
+    "category": "technology",
+    "contentType": "analysis",
+    "sourceName": "Northline Daily",
+    "author": "Ibrahim Adeyemi",
+    "hoursAgo": 6
+  },
+  {
+    "title": "Telescope survey maps 400,000 previously uncatalogued galaxies",
+    "description": "The first data release covers a patch of sky about forty times the area of the full moon.",
+    "category": "science",
+    "contentType": "article",
+    "sourceName": "Atlas Briefing",
+    "author": "Sofia Lindqvist",
+    "hoursAgo": 5
+  },
+  {
+    "title": "Long-term study links urban tree cover to cooler summers",
+    "description": "Neighbourhoods with mature canopy recorded afternoon temperatures up to three degrees lower than bare districts.",
+    "category": "science",
+    "contentType": "article",
+    "sourceName": "The Civic Ledger",
+    "author": null,
+    "hoursAgo": 14
+  },
+  {
+    "title": "Hospitals expand evening clinic hours to cut waiting lists",
+    "description": "Six trusts will open outpatient clinics until 8pm on weekdays, funded from existing staffing budgets.",
+    "category": "health",
+    "contentType": "article",
+    "sourceName": "Harbour Post",
+    "author": "Nadia Haddad",
+    "hoursAgo": 3
+  },
+  {
+    "title": "Public health unit issues guidance for flu season",
+    "description": "Advice focuses on ventilation and hand hygiene, with vaccination offered first to older residents.",
+    "category": "health",
+    "contentType": "article",
+    "sourceName": "Northline Daily",
+    "author": null,
+    "hoursAgo": 8
+  },
+  {
+    "title": "Second-division club completes comeback in extra time",
+    "description": "Two goals in the final ten minutes took the tie to extra time, where a header settled it.",
+    "category": "sports",
+    "contentType": "article",
+    "sourceName": "Touchline Report",
+    "author": "Marco Silva",
+    "hoursAgo": 2
+  },
+  {
+    "title": "National squad names 26-player training group",
+    "description": "Four uncapped players were included for next month's friendlies, with two senior defenders rested.",
+    "category": "sports",
+    "contentType": "article",
+    "sourceName": "Meridian Wire",
+    "author": null,
+    "hoursAgo": 10
+  },
+  {
+    "title": "Independent film festival announces opening night selection",
+    "description": "The programme opens with a documentary about a village orchestra, followed by nine days of screenings.",
+    "category": "entertainment",
+    "contentType": "video",
+    "sourceName": "Signal Review",
+    "author": "Clara Nguyen",
+    "hoursAgo": 4
+  },
+  {
+    "title": "Museum opens archive of twentieth-century radio recordings",
+    "description": "More than 6,000 hours of interviews and broadcasts are now available to listen to on site and online.",
+    "category": "entertainment",
+    "contentType": "interactive",
+    "sourceName": "Atlas Briefing",
+    "author": null,
+    "hoursAgo": 16
+  }
+]

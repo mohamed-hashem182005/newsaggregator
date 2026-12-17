@@ -1,0 +1,11 @@
+# Copy this file to config.local.properties and fill in the keys you have.
+# config.local.properties is git-ignored. Never commit real credentials.
+#
+# Environment variables take priority over this file:
+#   GNEWS_API_KEY
+#   GUARDIAN_API_KEY
+#
+# With no keys the application runs on bundled sample data.
+
+gnews.api.key=
+guardian.api.key=

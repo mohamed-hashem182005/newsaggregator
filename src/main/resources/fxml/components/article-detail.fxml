@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    In-app article detail.
+    Shows the material the publisher supplies and sends the reader to the publisher for the full
+    text. It never reproduces the complete copyrighted article.
+-->
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.newsaggregator.controller.ArticleDetailController"
+           fx:id="root"
+           styleClass="detail"
+           focusTraversable="true">
+
+    <ScrollPane fx:id="detailScroll" styleClass="content-scroll" fitToWidth="true" focusTraversable="false"
+                hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+
+        <StackPane alignment="TOP_CENTER" maxWidth="Infinity" minWidth="0">
+            <VBox styleClass="content, detail-content" spacing="20" maxWidth="1080" minWidth="0">
+
+                <Button fx:id="backButton" styleClass="detail-back" onAction="#onBack"
+                        text="Back to feed" accessibleText="Back to the feed">
+                    <graphic>
+                        <SVGPath styleClass="detail-back-icon" content="M15 5l-7 7 7 7"/>
+                    </graphic>
+                </Button>
+
+                <VBox styleClass="detail-head" spacing="11">
+                    <HBox alignment="CENTER_LEFT" spacing="9">
+                        <Label fx:id="categoryLabel" styleClass="detail-category"/>
+                        <Label fx:id="typeBadge" styleClass="badge" visible="false" managed="false"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="bookmarkButton" styleClass="button-secondary, bookmark-save-button"
+                                onAction="#onToggleBookmark" text="Save"
+                                accessibleText="Save article to bookmarks">
+                            <graphic>
+                                <SVGPath styleClass="icon"
+                                         content="M17 3H7a2 2 0 0 0-2 2v16l7-4.5 7 4.5V5a2 2 0 0 0-2-2z"/>
+                            </graphic>
+                        </Button>
+                    </HBox>
+                    <Label fx:id="titleLabel" styleClass="detail-title" wrapText="true" minWidth="0"/>
+                    <Label fx:id="metaLabel" styleClass="detail-meta" wrapText="true" minWidth="0"/>
+                </VBox>
+
+                <StackPane fx:id="media" styleClass="detail-media" maxWidth="Infinity">
+                    <VBox fx:id="placeholder" styleClass="media-placeholder" alignment="CENTER" spacing="10">
+                        <SVGPath styleClass="media-glyph" content="M4 5h16v14H4z M4 9h16 M8 13h7 M8 16h4"/>
+                        <Label fx:id="placeholderLabel" styleClass="media-label"/>
+                    </VBox>
+                    <ImageView fx:id="imageView" preserveRatio="true" smooth="true" visible="false"
+                               managed="false"/>
+                </StackPane>
+
+                <Label fx:id="excerptLabel" styleClass="detail-excerpt" wrapText="true" minWidth="0"/>
+
+                <VBox styleClass="detail-note" spacing="8">
+                    <Label fx:id="noteTitleLabel" styleClass="detail-note-title"/>
+                    <Label fx:id="attributionLabel" styleClass="detail-attribution" wrapText="true" minWidth="0"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button fx:id="openButton" styleClass="button-primary" onAction="#onOpen"
+                                text="Open at publisher"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label styleClass="detail-hint" text="Esc to go back"/>
+                    </HBox>
+                </VBox>
+
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</StackPane>

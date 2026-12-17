@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Dark theme tokens
+   --------------------------------------------------------------------------
+   Deep charcoal surfaces instead of pure black so cards, borders and dividers
+   stay distinguishable. The brand red is lightened for dark surfaces and paired
+   with near-black text so primary buttons keep >= 4.5:1 contrast.
+   ========================================================================== */
+
+.root {
+    -c-bg: #0e1116;
+    -c-sidebar: #12151b;
+    -c-topbar: #12151b;
+    -c-surface: #161a21;
+    -c-input: #1b2028;
+    -c-border: #262c36;
+    -c-hover: #1e242d;
+    -c-chip: #161a21;
+
+    -c-fg: #e9ecf1;          /* 14.8:1 on #161a21 */
+    -c-fg-muted: #a3adbb;    /*  8.1:1 on #161a21 */
+    -c-fg-subtle: #8b95a5;   /*  5.9:1 on #161a21 */
+
+    -c-primary: #f43f5e;
+    -c-primary-strong: #ffc2cb;
+    -c-primary-soft: #2b1620;
+    -c-on-primary: #17070b;
+
+    -c-focus: #7aa2f7;
+
+    -c-shadow: rgba(0, 0, 0, 0.55);
+    -c-media: #1c2129;
+    -c-media-ink: #4d5766;
+}

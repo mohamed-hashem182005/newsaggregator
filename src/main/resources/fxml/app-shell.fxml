@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Application shell.
+    Structure only: no colors, fonts or sizes are defined here. Every visual
+    decision lives in css/base.css (layout) and css/light.css | css/dark.css (tokens).
+-->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.newsaggregator.controller.AppShellController"
+            styleClass="app-root">
+
+    <!-- ============================ SIDEBAR ============================ -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="248" minWidth="248" maxWidth="248">
+
+            <HBox styleClass="brand" alignment="CENTER_LEFT" spacing="11">
+                <StackPane styleClass="brand-mark">
+                    <SVGPath styleClass="brand-mark-icon"
+                             content="M4 5h16v14H4z M4 9h16 M8 13h7 M8 16h4"/>
+                </StackPane>
+                <VBox spacing="1">
+                    <Label styleClass="brand-name" text="News Aggregator"/>
+                    <Label styleClass="brand-tagline" text="Curated briefing"/>
+                </VBox>
+            </HBox>
+
+            <Label styleClass="nav-section" text="MENU"/>
+
+            <Button fx:id="navHome" styleClass="nav-button, nav-button-active" text="Home"
+                    onAction="#onNavigate">
+                <graphic>
+                    <Group>
+                        <SVGPath styleClass="icon" content="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+                    </Group>
+                </graphic>
+            </Button>
+
+            <Button fx:id="navDiscover" styleClass="nav-button" text="Discover"
+                    onAction="#onNavigate">
+                <graphic>
+                    <Group>
+                        <SVGPath styleClass="icon" content="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M15.5 8.5l-2.1 5.4-5.4 2.1 2.1-5.4z"/>
+                    </Group>
+                </graphic>
+            </Button>
+
+            <Button fx:id="navBookmarks" styleClass="nav-button" text="Bookmarks"
+                    onAction="#onNavigate">
+                <graphic>
+                    <Group>
+                        <SVGPath styleClass="icon" content="M18 20.5 12 16l-6 4.5V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/>
+                    </Group>
+                </graphic>
+            </Button>
+
+            <Button fx:id="navCategories" styleClass="nav-button" text="Categories"
+                    onAction="#onNavigate">
+                <graphic>
+                    <Group>
+                        <SVGPath styleClass="icon" content="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"/>
+                    </Group>
+                </graphic>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS" minHeight="0"/>
+
+            <Region styleClass="nav-divider">
+                <VBox.margin>
+                    <Insets top="6" bottom="10"/>
+                </VBox.margin>
+            </Region>
+
+            <Button fx:id="navSettings" styleClass="nav-button" text="Settings"
+                    onAction="#onNavigate">
+                <graphic>
+                    <Group>
+                        <SVGPath styleClass="icon" content="M4 20v-6 M4 10V4 M12 20v-9 M12 7V4 M20 20v-4 M20 12V4 M1.5 14h5 M9.5 7h5 M17.5 16h5"/>
+                    </Group>
+                </graphic>
+            </Button>
+
+            <Label fx:id="footerVersion" styleClass="sidebar-footer" text="Version"/>
+        </VBox>
+    </left>
+
+    <!-- ============================= TOP BAR ============================ -->
+    <top>
+        <StackPane styleClass="topbar">
+            <HBox fx:id="searchBox" styleClass="search-box" alignment="CENTER_LEFT" spacing="8"
+                  prefWidth="440" maxWidth="440" minWidth="300"
+                  StackPane.alignment="CENTER">
+                <StackPane minWidth="20" minHeight="20" prefWidth="20" prefHeight="20"
+                           maxWidth="20" maxHeight="20" alignment="CENTER">
+                    <SVGPath styleClass="search-icon"
+                             content="M7.6 13.1a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11z M11.6 11.6 16 16"/>
+                </StackPane>
+                <TextField fx:id="searchField" styleClass="search-input"
+                           promptText="Search news, topics or sources" HBox.hgrow="ALWAYS"
+                           onAction="#onSearchSubmit"/>
+            </HBox>
+
+            <HBox alignment="CENTER_RIGHT" spacing="10" maxWidth="-Infinity"
+                  StackPane.alignment="CENTER_RIGHT">
+                <Label fx:id="statusLabel" styleClass="status-pill" visible="false" managed="false"/>
+
+                <Button fx:id="refreshButton" styleClass="button-secondary" text="Refresh"
+                        onAction="#onRefresh">
+                    <graphic>
+                        <Group>
+                            <SVGPath styleClass="icon" content="M21 4v6h-6 M3 20v-6h6 M20.5 9a8.5 8.5 0 0 0-15-2.2 M3.5 15a8.5 8.5 0 0 0 15 2.2"/>
+                        </Group>
+                    </graphic>
+                </Button>
+
+                <ToggleButton fx:id="themeToggle" styleClass="icon-button" onAction="#onToggleTheme">
+                    <graphic>
+                        <Group>
+                            <SVGPath fx:id="themeIcon" styleClass="icon"
+                                     content="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </Group>
+                    </graphic>
+                </ToggleButton>
+            </HBox>
+        </StackPane>
+    </top>
+
+    <!-- ============================= CONTENT ============================ -->
+    <center>
+        <StackPane fx:id="contentHost" styleClass="content-area">
+            <fx:include fx:id="dashboard" source="dashboard.fxml"/>
+            <fx:include fx:id="discover" source="discover.fxml"/>
+            <fx:include fx:id="bookmarks" source="bookmarks.fxml"/>
+            <fx:include fx:id="categories" source="categories.fxml"/>
+            <fx:include fx:id="settingsView" source="settings.fxml"/>
+        </StackPane>
+    </center>
+</BorderPane>

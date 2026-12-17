@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Reusable lead-story card.
+    The horizontal sibling of article-card.fxml: same data, same behaviour, more space.
+-->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.newsaggregator.controller.FeaturedArticleController"
+      fx:id="card"
+      styleClass="featured-card"
+      minHeight="264" maxWidth="Infinity"
+      focusTraversable="true">
+
+    <StackPane fx:id="media" styleClass="featured-media"
+               prefWidth="400" minWidth="300" maxWidth="440" minHeight="264">
+        <VBox fx:id="placeholder" styleClass="media-placeholder" alignment="CENTER" spacing="9">
+            <SVGPath styleClass="media-glyph" content="M4 5h16v14H4z M4 9h16 M8 13h7 M8 16h4"/>
+            <Label fx:id="placeholderLabel" styleClass="media-label"/>
+        </VBox>
+        <ImageView fx:id="imageView" preserveRatio="true" smooth="true" visible="false"/>
+        <Label fx:id="typeBadge" styleClass="badge" visible="false" managed="false"
+               StackPane.alignment="TOP_LEFT">
+            <StackPane.margin>
+                <Insets top="14" left="14"/>
+            </StackPane.margin>
+        </Label>
+        <Button fx:id="bookmarkButton" styleClass="bookmark-button" onAction="#onToggleBookmark"
+                accessibleText="Save article" StackPane.alignment="TOP_RIGHT">
+            <StackPane.margin>
+                <Insets top="12" right="12"/>
+            </StackPane.margin>
+            <graphic>
+                <SVGPath styleClass="icon"
+                         content="M17 3H7a2 2 0 0 0-2 2v16l7-4.5 7 4.5V5a2 2 0 0 0-2-2z"/>
+            </graphic>
+        </Button>
+    </StackPane>
+
+    <VBox styleClass="featured-body" spacing="11" prefWidth="0" minWidth="0" HBox.hgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="9">
+            <Label fx:id="categoryLabel" styleClass="featured-category"/>
+            <Label styleClass="meta-dot" text="&#8226;"/>
+            <Label fx:id="timeLabel" styleClass="featured-time"/>
+        </HBox>
+
+        <Label fx:id="titleLabel" styleClass="featured-title" wrapText="true"/>
+        <Label fx:id="excerptLabel" styleClass="featured-excerpt" wrapText="true" VBox.vgrow="ALWAYS"/>
+
+        <HBox alignment="CENTER_LEFT" spacing="12" minWidth="0">
+            <VBox spacing="2" minWidth="0" HBox.hgrow="ALWAYS">
+                <Label fx:id="sourceLabel" styleClass="featured-source"/>
+                <Label fx:id="authorLabel" styleClass="featured-author" minWidth="0" maxWidth="Infinity"/>
+            </VBox>
+            <HBox styleClass="read-link" alignment="CENTER_LEFT" spacing="5" minWidth="-Infinity">
+                <Label styleClass="read-text" text="Read story"/>
+                <SVGPath styleClass="read-arrow" content="M5 12h13 M13 7l5 5-5 5"/>
+            </HBox>
+        </HBox>
+    </VBox>
+</HBox>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Settings surface.
+    Structure only: every control writes through UserSettingsManager, which persists changes
+    asynchronously and notifies theme and feed listeners.
+-->
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.newsaggregator.controller.SettingsController"
+           styleClass="dashboard">
+
+    <ScrollPane styleClass="content-scroll" fitToWidth="true" focusTraversable="false"
+                hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+        <StackPane alignment="TOP_CENTER" maxWidth="Infinity" minWidth="0">
+            <VBox styleClass="content, settings-content" spacing="18" maxWidth="880" minWidth="0">
+
+            <VBox spacing="4">
+                <Label styleClass="page-title" text="Settings"/>
+                <Label styleClass="page-subtitle"
+                       text="Appearance, region and feed preferences. Changes save automatically."/>
+            </VBox>
+
+            <VBox styleClass="settings-card" spacing="12">
+                <VBox spacing="3">
+                    <Label styleClass="settings-card-title" text="Appearance"/>
+                    <Label styleClass="settings-card-desc" text="Choose how the application looks."/>
+                </VBox>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <ToggleButton fx:id="themeLight" styleClass="chip" text="Light"
+                                  accessibleText="Use light theme"/>
+                    <ToggleButton fx:id="themeDark" styleClass="chip" text="Dark"
+                                  accessibleText="Use dark theme"/>
+                </HBox>
+            </VBox>
+
+            <VBox styleClass="settings-card" spacing="12">
+                <VBox spacing="3">
+                    <Label styleClass="settings-card-title" text="Region"/>
+                    <Label styleClass="settings-card-desc"
+                           text="Language and country sent to providers that support them, such as GNews."/>
+                </VBox>
+                <HBox styleClass="settings-field-row" spacing="18" alignment="CENTER_LEFT">
+                    <VBox styleClass="settings-field" spacing="6">
+                        <Label styleClass="field-label" text="Language"/>
+                        <ComboBox fx:id="languageCombo" prefWidth="220" maxWidth="220"
+                                  accessibleText="Language"/>
+                    </VBox>
+                    <VBox styleClass="settings-field" spacing="6">
+                        <Label styleClass="field-label" text="Country"/>
+                        <ComboBox fx:id="countryCombo" prefWidth="240" maxWidth="240"
+                                  accessibleText="Country"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <VBox styleClass="settings-card" spacing="12">
+                <VBox spacing="3">
+                    <Label styleClass="settings-card-title" text="Preferred categories"/>
+                    <Label styleClass="settings-card-desc" wrapText="true"
+                           text="When any are selected, the Home feed keeps only those sections. Search and explicit category browsing still cover every section."/>
+                </VBox>
+                <FlowPane fx:id="categoryChips" styleClass="chips" hgap="8" vgap="8"/>
+                <Label fx:id="categorySummary" styleClass="settings-hint"/>
+            </VBox>
+
+            <VBox styleClass="settings-card" spacing="12">
+                <VBox spacing="3">
+                    <Label styleClass="settings-card-title" text="Preferred sources"/>
+                    <Label styleClass="settings-card-desc" wrapText="true"
+                           text="When any are added, the Home feed keeps only those publishers. Names match the source label shown on cards."/>
+                </VBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="sourceField" styleClass="text-input"
+                               promptText="Publisher name, e.g. Signal Review"
+                               onAction="#onAddSource" accessibleText="Publisher name"
+                               HBox.hgrow="ALWAYS"/>
+                    <Button styleClass="button-secondary" text="Add source"
+                            onAction="#onAddSource"/>
+                </HBox>
+                <FlowPane fx:id="sourceList" styleClass="source-list" hgap="8" vgap="8"/>
+                <Label fx:id="sourceEmptyHint" styleClass="settings-hint"
+                       text="No preferred sources — the Home feed shows every publisher."/>
+            </VBox>
+
+            <HBox styleClass="settings-card" alignment="CENTER_LEFT" spacing="16">
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label styleClass="settings-card-title" text="Reset preferences"/>
+                    <Label styleClass="settings-card-desc" wrapText="true"
+                           text="Restore the light theme, English (US), all categories and all sources."/>
+                </VBox>
+                <Button styleClass="button-secondary" text="Reset preferences"
+                        onAction="#onReset"/>
+            </HBox>
+
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</StackPane>

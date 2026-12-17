@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Bookmarks surface.
+    Structure only: cards reuse article-card.fxml and the detail view reuses article-detail.fxml.
+-->
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.newsaggregator.controller.BookmarksController"
+           styleClass="dashboard">
+
+    <VBox fx:id="listView" styleClass="feed-view">
+        <ScrollPane fx:id="bookmarkScroll" styleClass="content-scroll" fitToWidth="true" focusTraversable="false"
+                    hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+            <VBox styleClass="content" spacing="18">
+
+                <HBox styleClass="page-head-row" alignment="BOTTOM_LEFT" spacing="12">
+                    <VBox spacing="4">
+                        <Label styleClass="page-title" text="Bookmarks"/>
+                        <Label styleClass="page-subtitle" text="Saved stories, kept on this device"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ProgressIndicator fx:id="loadingIndicator" styleClass="loading-indicator"
+                                       prefWidth="16" prefHeight="16" maxWidth="16" maxHeight="16"/>
+                    <Label fx:id="countLabel" styleClass="result-count"/>
+                </HBox>
+
+                <FlowPane fx:id="grid" styleClass="card-grid" hgap="18" vgap="18"/>
+
+                <fx:include fx:id="emptyState" source="components/empty-state.fxml"/>
+
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+    <fx:include fx:id="detail" source="components/article-detail.fxml"/>
+</StackPane>

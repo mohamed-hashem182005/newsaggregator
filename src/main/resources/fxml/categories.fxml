@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Categories surface.
+    Follow toggles are generated from NewsCategoryFactory.all() by CategoriesController.
+-->
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.newsaggregator.controller.CategoriesController"
+           styleClass="dashboard">
+
+    <ScrollPane fx:id="contentScroll" styleClass="content-scroll" fitToWidth="true" focusTraversable="false"
+                hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+        <VBox styleClass="content" spacing="18">
+            <VBox spacing="4">
+                <Label styleClass="page-title" text="Categories"/>
+                <Label styleClass="page-subtitle" text="Follow sections to shape your Home feed"/>
+            </VBox>
+            <Label fx:id="summaryLabel" styleClass="settings-hint"/>
+            <FlowPane fx:id="categoryGrid" styleClass="discover-grid" hgap="18" vgap="18"/>
+        </VBox>
+    </ScrollPane>
+</StackPane>

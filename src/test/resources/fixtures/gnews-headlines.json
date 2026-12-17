@@ -1,0 +1,40 @@
+{
+  "totalArticles": 5,
+  "articles": [
+    {
+      "title": "Coastal nations agree shared fund for storm defences",
+      "description": "Twelve governments signed a ten-year agreement.",
+      "content": "Twelve governments signed a ten-year agreement to co-finance sea walls.",
+      "url": "https://example.com/world/storm-fund?utm_source=gnews",
+      "image": "https://example.com/images/storm-fund.jpg",
+      "publishedAt": "2026-12-15T09:30:00Z",
+      "source": { "name": "Atlas Briefing", "url": "https://example.com" }
+    },
+    {
+      "title": "Central bank holds benchmark rate",
+      "description": "Policymakers cited cooling inflation.",
+      "url": "https://example.com/business/rates",
+      "publishedAt": "2026-12-15T08:00:00Z",
+      "source": { "name": "Meridian Wire" }
+    },
+    {
+      "title": "Story without a link",
+      "description": "Should be skipped because it cannot be opened.",
+      "publishedAt": "2026-12-15T07:00:00Z",
+      "source": { "name": "Example Wire" }
+    },
+    {
+      "title": "   ",
+      "description": "Should be skipped because it has no headline.",
+      "url": "https://example.com/blank",
+      "source": { "name": "Example Wire" }
+    },
+    {
+      "title": "Telescope survey maps distant galaxies",
+      "description": "First data release.",
+      "url": "https://example.com/science/galaxies",
+      "publishedAt": "not-a-date",
+      "source": { "name": "Atlas Briefing" }
+    }
+  ]
+}

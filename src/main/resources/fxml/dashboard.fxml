@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Dashboard surface.
+    A lead story, category chips and a uniform article grid inside a scrollable feed, plus the
+    in-app article detail surface that replaces the feed when a story is opened.
+    Data, loading and navigation live in DashboardController; this file is structure only.
+-->
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.newsaggregator.controller.DashboardController"
+           styleClass="dashboard">
+
+    <VBox fx:id="feedView" styleClass="feed-view">
+
+        <ScrollPane fx:id="feedScroll" styleClass="content-scroll" fitToWidth="true" focusTraversable="false"
+                    hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+
+            <VBox styleClass="content" spacing="18">
+
+                <HBox styleClass="page-head-row" alignment="BOTTOM_LEFT" spacing="12">
+                    <VBox spacing="4">
+                        <Label fx:id="pageTitle" styleClass="page-title" text="Top stories"/>
+                        <Label fx:id="pageSubtitle" styleClass="page-subtitle"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ProgressIndicator fx:id="loadingIndicator" styleClass="loading-indicator"
+                                       prefWidth="16" prefHeight="16" maxWidth="16" maxHeight="16"/>
+                    <Label fx:id="resultCount" styleClass="result-count"/>
+                </HBox>
+
+                <FlowPane fx:id="chipRow" styleClass="chips" hgap="8" vgap="8"/>
+
+                <fx:include fx:id="featured" source="components/featured-article.fxml"/>
+
+                <HBox fx:id="latestHeader" styleClass="section-head" alignment="CENTER_LEFT" spacing="10">
+                    <Label styleClass="section-title" text="Latest"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="feedHint" styleClass="feed-hint"/>
+                </HBox>
+
+                <FlowPane fx:id="grid" styleClass="card-grid" hgap="18" vgap="18"/>
+
+                <fx:include fx:id="emptyState" source="components/empty-state.fxml"/>
+
+            </VBox>
+        </ScrollPane>
+    </VBox>
+
+    <fx:include fx:id="detail" source="components/article-detail.fxml"/>
+
+</StackPane>
